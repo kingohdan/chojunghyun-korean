@@ -162,4 +162,37 @@ if(!(await r.json()).ok)throw 0;f.reset();m.textContent='상담 신청이 접수
 catch{m.textContent='접수되지 않았습니다. 잠시 뒤 다시 시도하시거나 031-981-7780으로 전화해 주세요.'}
 b.disabled=false;b.textContent='상담 신청하기'};
 }</script>
-</body></html>
+
+<!-- 팝업: 첫 화면에서만 뜬다. 끝내는 날을 정하려면 아래 END에 '2027-01-31'처럼 적는다 -->
+<style>
+#pop{width:min(270px,calc(100vw - 32px));margin:76px max(5vw,16px,calc((100vw - 1240px)/2)) auto auto;max-height:calc(100dvh - 92px);padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;outline:0}
+#pop::backdrop{background:rgb(0 0 0/.62)}
+html:has(#pop[open]){overflow:hidden}
+@media(max-width:600px){#pop{margin-top:98px;max-height:calc(100dvh - 114px)}}
+.pmain{padding:18px 18px 16px}
+.pwho{font-size:14px;font-weight:500}.pwho b{font-weight:700}
+#pop h2{margin-top:4px;font-size:25px;line-height:1.22;letter-spacing:-.045em}
+#pop h2 u{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 96%/100% .07em no-repeat}
+.pwhen{margin-top:12px;padding:8px 0;border-block:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:15px;font-weight:700}
+.pwhen span:last-child{color:var(--red)}
+.pacts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.pacts .btn{min-height:44px;font-size:15px;padding:0 8px;white-space:nowrap}
+.pacts .btn+.btn{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pend{position:sticky;bottom:0;display:grid;grid-template-columns:3fr 2fr;border-top:1px solid var(--line);background:var(--tile)}
+.pend button{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}.pend button+button{border-left:1px solid var(--line);font-weight:700}
+.pend button:focus-visible{outline-offset:-3px}
+</style>
+<dialog id="pop" aria-labelledby="ptitle">
+<div class="pmain"><p class="pwho" tabindex="-1" autofocus style="outline:0">김포고 전문가 <b>김도연 강사</b></p>
+<h2 id="ptitle">2027 김포고 3학년<br><u>수능 내신 집중반</u></h2>
+<p class="pwhen"><span>토요일 아침 9시~12시</span><span>모집</span></p>
+<div class="pacts"><a class="btn" id="pask" href="#ask">상담 신청</a><a class="btn" href="tel:0319817780">전화 문의</a></div></div>
+<div class="pend"><button type="button" id="ptoday">오늘 하루 보지 않기</button><button type="button" id="pclose">닫기</button></div>
+</dialog>
+<script>{
+const END='',KEY='popup-gimpo3',p=document.getElementById('pop'),n=new Date(),day=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+let hid='';try{hid=localStorage.getItem(KEY)}catch{}
+document.getElementById('pclose').onclick=document.getElementById('pask').onclick=()=>p.close();
+document.getElementById('ptoday').onclick=()=>{try{localStorage.setItem(KEY,day)}catch{}p.close()};
+p.onclick=e=>{if(e.target===p)p.close()};
+if((!location.hash||location.hash=='#top')&&hid!==day&&(!END||day<=END)&&p.showModal)p.showModal();
+}</script></body></html>
