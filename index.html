@@ -71,25 +71,13 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 #prog h3{font-size:16px;margin:18px 0 4px}#prog h3:first-child{margin-top:0}#prog ul{list-style:none}#prog li{padding:3px 0}#prog li span{color:var(--soft);margin-left:8px}#prog .hw{display:none}#prog h3.big{font-size:24px;margin:48px 0 0}#prog td small{display:block;margin:0;white-space:nowrap}
 @media(max-width:600px){#prog tr{display:block;padding:20px 0}#prog td,#prog td:first-child,#prog td:nth-child(n){display:block;width:auto;padding:0}#prog td:first-child{font-size:20px;margin-bottom:10px}#prog h3.hw,#prog td+td+td h3:first-child{display:block;margin-top:18px}#prog td small{display:inline;margin-left:8px}#prog li span{display:block;margin-left:0;font-size:15px;line-height:1.5}}
 </style>
-<section id="prog"><div class="in"><h2>조정현 국어 진도표</h2><p class="lead">사우동 예비고1 수업의 진도 계획과 지난 수업 내용입니다.</p><h3 class="big" style="font-size:30px">고전 문학, 고등 문법(단어) 완성</h3><p class="note" style="margin-top:6px;font-size:16px">1월 4주 진도, 교재 “첫눈” 고전 문학·단어</p><table><thead><tr><th>주차</th><th>고전 문학</th><th>고등 문법(단어)</th></tr></thead><tbody>
+<section id="prog"><div class="in"><h2>조정현 국어 진도표</h2><p class="lead">사우동 예비고1 수업의 진도표입니다.</p><h3 class="big" style="font-size:30px">고전 문학, 고등 문법(단어) 완성</h3><p class="note" style="margin-top:6px;font-size:16px">1월 4주 진도, 교재 “첫눈” 고전 문학·단어</p><table><thead><tr><th>주차</th><th>고전 문학</th><th>고등 문법(단어)</th></tr></thead><tbody>
 <tr><td>1월 2일(토)</td><td>휴강</td><td></td></tr>
 <tr><td>1주차<small>1월 9일(토)</small></td><td><h3>고전 소설 개념과 독해, 1~18쪽</h3><ul><li>인칭과 시점, 필수 개념어, 빈출 주제, 독해법</li><li>「홍계월전」</li><li>「최척전」</li><li>「이생규장전」</li><li>「운영전」</li></ul></td><td><h3>단어의 기본 개념, 55~56쪽</h3><ul><li>어절, 단어, 형태소</li><li>형태소의 분류</li><li>문항 1~14번 (61~64쪽)</li></ul></td></tr>
 <tr><td>2주차<small>1월 16일(토)</small></td><td><h3>고전 소설 교과 지문과 연습, 19~31쪽</h3><ul><li>「춘향전」</li><li>「봉산탈춤」</li><li>「주몽 신화」</li><li>「유충렬전」</li><li>「박씨전」</li></ul></td><td><h3>단어의 구조와 형성법, 57~59쪽</h3><ul><li>어근과 접사</li><li>합성어와 파생어</li><li>문항 15~24번 (65~67쪽)</li></ul></td></tr>
 <tr><td>3주차<small>1월 23일(토)</small></td><td><h3>고전 운문 (1), 32~45쪽</h3><ul><li>「구지가」, 「공무도하가」, 「제망매가」</li><li>「동동」, 「만전춘별사」</li><li>길재, 원천석, 왕방연, 송순, 황희의 시조</li><li>정지상 「송인」, 계랑의 시조</li><li>홍랑과 황진이의 시조, 사설시조</li></ul></td><td><h3>단어 의미의 유형, 60쪽</h3><ul><li>중심적 의미와 주변적 의미</li><li>다의어와 동음이의어</li><li>문항 25~35번 (68~71쪽)</li></ul></td></tr>
 <tr><td>4주차<small>1월 30일(토)</small></td><td><h3>고전 운문 (2), 46~54쪽</h3><ul><li>최치원 「추야우중」, 「제가야산독서당」</li><li>맹사성 「강호사시가」</li><li>윤선도 「만흥」</li><li>정극인 「상춘곡」</li><li>정철 「속미인곡」</li></ul></td><td><h3>단어 마무리, 72~75쪽</h3><ul><li>합성어와 파생어 종합</li><li>문항 36~50번</li></ul></td></tr>
-</tbody></table><h3 class="big">지난 수업</h3><div class="tabs" id="ptabs" role="group" aria-label="반 선택"></div><table><thead><tr><th>주차</th><th>배운 내용</th><th>다음 수업 과제</th></tr></thead><tbody id="prows"></tbody></table></div></section>
-<script>{
-// 진도표: 반 이름: [[주차, {영역: [내용, ...]}, [과제, ...]], ...]  새 주차는 맨 위에 넣는다. 내용의 '|' 뒤는 연한 글씨로 나온다
-const P={
-"사우동 예비고1":[
-["12월 4주차",{"문학 (고전 시가)":["「청산별곡」|삶의 괴로움에서 벗어나 청산과 바다를 그리는 고려 가요","윤선도 「오우가」|다섯 자연물을 벗으로 삼아 그 덕을 노래한 연시조"],"문법 (음운 변동)":["탈락|원래 있던 음운이 없어지는 현상","사이시옷|합성어의 앞말과 뒷말 사이에 ㅅ을 받치어 적는 표기"]},["현대시 표현상의 특징","문법 바로 과제","수능 종합 매일 과제"]],
-["12월 3주차",{"문학 (고전 시가)":["윤선도 「만흥」|자연 속 안빈낙도의 삶과 임금의 은혜에 대한 감사","성삼문 「이 몸이 죽어 가서」|죽어서도 변치 않는 절의"],"문법 (음운 변동)":["교체","탈락"]},["「만흥」 복습","음운 변동(교체·탈락) 복습","발음 암기 9~10회","매주 과제 3주차"]]]
-};
-const t=document.getElementById('ptabs'),b=document.getElementById('prows'),ul=a=>`<ul>${a.map(x=>{const[m,s]=x.split('|');return`<li>${m}${s?`<span>${s}</span>`:''}</li>`}).join('')}</ul>`;
-const show=k=>{t.innerHTML=Object.keys(P).map(x=>`<button type="button" aria-pressed="${x==k}">${x}</button>`).join('');b.innerHTML=P[k].map(([w,c,h])=>`<tr><td>${w}</td><td>${Object.entries(c).map(([n,a])=>`<h3>${n}</h3>${ul(a)}`).join('')}</td><td>${h.length?`<h3 class="hw">다음 수업 과제</h3>${ul(h)}`:''}</td></tr>`).join('')};
-show(Object.keys(P)[0]);if(Object.keys(P).length<2)t.style.display='none';
-t.onclick=e=>{const x=e.target.closest('button');if(x){const k=x.textContent;show(k);[...t.children].find(y=>y.textContent==k).focus()}};
-}</script>
+</tbody></table></div></section>
 
 <style>
 .who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
