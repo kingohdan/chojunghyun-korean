@@ -105,6 +105,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 .fl tr{display:block;padding:18px 0}.fl td,.fl td:nth-child(n){display:grid;grid-template-columns:5.2em minmax(0,1fr);padding:3px 0}.fl td:first-child{display:block;font-size:20px;margin-bottom:6px}
 .fl td[data-t]::before{content:attr(data-t);color:var(--soft);font-size:15px;grid-row:1/span 2}.fl td i{grid-column:2}.fl td p{grid-column:2}
 .fl dl div{grid-template-columns:5.2em minmax(0,1fr)}
+.fl dl div:has(.fsc){grid-template-columns:minmax(0,1fr)}.fsc{flex-wrap:nowrap;gap:min(6px,1.4vw);white-space:nowrap}.fsc b{min-width:2.2em;font-size:min(16px,4.1vw)}.fsc span{padding:4px min(8px,1.8vw);font-size:min(15px,3.8vw)}
+.fend{padding:18px 8px;text-align:center;white-space:nowrap;letter-spacing:-.03em;font-size:min(17px,3.9vw)}
 }
 @media(max-width:400px){nav{gap:10px}.quick{font-size:14px;padding-inline:4px}}
 </style>
@@ -214,7 +216,7 @@ footer p{margin:0}footer b{display:block;color:#fff;font-size:20px;line-height:1
 <script>{
 const $=i=>document.getElementById(i);
 // 시간표: [학년 구분, 선생님, 반, 요일, 시간, 개강]
-const T=[["고3","김도연T","고3 집중반","토요일","09:00~12:00","진행 중"],["고1","김도연T","양곡고1 내신반","토요일","13:00~16:00","3월 6일 개강"],["고2","김도연T","양곡고2 내신반","토요일","16:00~19:00","3월 6일 개강"],["고2","강문경T","사우고2 내신반","수요일","19:00~22:00","진행 중"],["고2","강문경T","예비고2 문학특강","금요일","15:00~18:00","1월 8일 개강"],["고1","조정현T","예비고1","토요일","10:00~13:00","진행 중"],["고1","조정현T","김포고1 내신반","수요일","19:00~22:00","3월 10일 개강"],["고1","조정현T 강문경T","사우고1 내신반","상담","상담","3월 2주 개강"],["중3","조정현T","예비중3","토요일","10:00~13:00","3월 13일 개강"],
+const T=[["고3","김도연T","고3 집중반","토요일","09:00~12:00","진행 중"],["고1","김도연T","양곡고1 내신반","토요일","13:00~16:00","3월 6일 개강"],["고2","김도연T","양곡고2 내신반","토요일","16:00~19:00","3월 6일 개강"],["고2","강문경T","사우고2 내신반","수요일","19:00~22:00","진행 중"],["고2","조정현T 강문경T","예비고2 문학특강","금요일","15:00~18:00","1월 8일 개강"],["고1","조정현T","예비고1","토요일","10:00~13:00","진행 중"],["고1","조정현T","김포고1 내신반","수요일","19:00~22:00","3월 10일 개강"],["고1","조정현T 강문경T","사우고1 내신반","상담","상담","3월 2주 개강"],["중3","조정현T","예비중3","토요일","10:00~13:00","3월 13일 개강"],
 // 외부 출강학원: [구분, 선생님, 학원, 반, 수업 시간, 전화]
 ["외부 출강학원","조정현T","국어의 힘 학원","장기고","전화 문의","031-987-9911"],["외부 출강학원","조정현T","국어의 힘 학원","제일고","전화 문의","031-987-9911"],["외부 출강학원","조정현T","국어의 힘 학원","고3 정규반","일요일 19:00~22:00, 12월 27일 개강","031-987-9911"],["외부 출강학원","조정현T","구래상상학원","호수고","전화 문의","031-986-7754"]];
 const OUT="외부 출강학원",NOTE=$('tnote').innerHTML,OUTNOTE='외부 출강학원 수업은 각 학원에 전화로 문의해 주세요.',HEAD=$('thead').innerHTML,OUTHEAD=["선생님","학원","반","수업 시간","전화"].map(x=>`<th>${x}</th>`).join('');
