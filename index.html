@@ -79,12 +79,22 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <tr><td>4주차<small>1월 30일(토)</small></td><td><h3>고전 운문 (2)</h3><ul><li>최치원 「추야우중」, 「제가야산독서당」</li><li>맹사성 「강호사시가」</li><li>윤선도 「만흥」</li><li>정극인 「상춘곡」</li><li>정철 「속미인곡」</li></ul></td><td><h3>단어 마무리</h3><ul><li>합성어와 파생어 종합</li><li>기출 고난도 실전 문항 풀이</li></ul></td></tr>
 </tbody></table></div></section>
 
-<!-- 무료 공개 강의: 특강이 늘어나면 <article class="fl"> 묶음을 하나 더 넣는다 -->
+<!-- 무료 공개 강의: 학년마다 <div class="fg"> 하나. 특강이 늘어나면 그 학년 안에 <details class="fl"> 묶음을 하나 더 넣고, 첫 강의를 넣을 때 fnone 줄은 지운다. summary는 목록에 보이는 제목, 나머지는 눌러야 보이는 내용 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
 <style>
-.fl{margin-top:clamp(36px,5vw,60px)}
-.fl>h3{font-weight:500;font-size:clamp(38px,6.6vw,76px);line-height:1.16;letter-spacing:-.05em}.fl>h3 u{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 97%/100% .06em no-repeat}
-.fpen{margin-top:20px;font-family:"Nanum Pen Script","Pretendard Variable",sans-serif;font-size:clamp(28px,3.8vw,44px);line-height:1.15}.fpen svg{height:.62em;width:auto;margin:0 .12em 0 .1em;vertical-align:-.06em}
+.fl{border-bottom:2px solid var(--ink)}.fg h3+.fl{border-top:2px solid var(--ink)}
+.fgrade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,48px)}
+.fgrade button{padding:22px 12px;border:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:inherit;font-size:24px;font-weight:700;line-height:1.3;cursor:pointer}
+.fgrade button small{color:inherit;display:block;margin:4px 0 0;font-size:15px;font-weight:400}.fgrade button[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.fgrade button:hover{border-color:var(--red)}.fgrade button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.fg{margin-top:clamp(36px,5vw,56px)}.fg>h3{margin-bottom:16px;font-size:22px;font-weight:700}.fnone{padding:24px 0;border-block:2px solid var(--ink);color:var(--soft)}
+@media(max-width:600px){.fgrade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:24px 0;cursor:pointer;list-style:none}.fl summary::-webkit-details-marker{display:none}
+.fl summary:focus-visible{outline:3px solid var(--red);outline-offset:4px}.fl summary small{display:block;margin:8px 0 0;font-size:17px;line-height:1.5;color:var(--soft)}
+.fmore{font-weight:700;color:var(--red);white-space:nowrap}.fmore::after{content:"내용 보기 +"}.fl[open] .fmore::after{content:"닫기 −"}
+.fin{padding-bottom:clamp(36px,5vw,60px)}
+.fl summary h3{font-weight:500;font-size:clamp(30px,4.4vw,48px);line-height:1.2;letter-spacing:-.05em}.fl summary h3 u{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 97%/100% .06em no-repeat}
+.fpen{margin-top:4px;font-family:"Nanum Pen Script","Pretendard Variable",sans-serif;font-size:clamp(28px,3.8vw,44px);line-height:1.15}.fpen svg{height:.62em;width:auto;margin:0 .12em 0 .1em;vertical-align:-.06em}
 .fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:28px;padding:14px 0;border-block:2px solid var(--ink);font-size:20px;font-weight:700}.fbar span:last-child,.fl .hot{color:var(--red)}
 .fl dl{margin-top:0}.fl dl div{border-top:0;border-bottom:1px solid var(--line)}
 .fsc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.fsc+.fsc{margin-top:8px}.fsc b{min-width:2.4em}.fsc span{padding:3px 12px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700}.fsc.op b{color:light-dark(#aaa28e,#77705f)}
@@ -98,8 +108,10 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 }
 @media(max-width:400px){nav{gap:10px}.quick{font-size:14px;padding-inline:4px}}
 </style>
-<section id="free"><div class="in"><h2>무료 공개 강의</h2><p class="lead">겨울방학 1월 셋째 주부터 특강을 진행합니다. 조정현 국어 수강생은 무료입니다. 다른 특강도 정해지는 대로 이 화면에서 안내해 드리겠습니다.</p>
-<article class="fl"><h3>도전, 최고난도 <u>국어</u></h3>
+<section id="free"><div class="in"><h2>무료 공개 강의</h2><p class="lead">조정현 국어는 재원생들을 대상으로, 정규 수업만으로 부족하거나 다니는 학교의 전문성을 필요로 하는 수업은 반드시 무료로 진행합니다. 학년에 맞게 아래를 클릭하면 그 내용을 볼 수 있습니다.</p>
+<div class="fgrade"><button type="button" aria-expanded="false" aria-controls="fg-p1">예비고1<small></small></button><button type="button" aria-expanded="false" aria-controls="fg-g1">고1<small></small></button><button type="button" aria-expanded="false" aria-controls="fg-g2">고2<small></small></button><button type="button" aria-expanded="false" aria-controls="fg-g3">고3<small></small></button></div>
+<div class="fg" id="fg-p1" hidden><h3>예비고1 무료 강의</h3>
+<details class="fl"><summary><div><h3>도전, 최고난도 <u>국어</u></h3><small>강문경 선생님, 2시간씩 6회, 1월 셋째 주부터</small></div><span class="fmore"></span></summary><div class="fin">
 <p class="fpen">김포, 예비고<svg viewBox="0 0 26 50" role="img" aria-label="1"><path d="M4 15 C9 12 13 8 16 3 C15.500 17 14.500 32 14 46 M4 46.500 C11 45.500 18 45.500 24 46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>이 만날 최고난도의 지문과 문항에 도전</p>
 <p class="fbar"><span>최고난도 압축 고사 6회</span><span>강문경 선생님</span></p>
 <dl><div><dt>수강 대상</dt><dd><p class="fsc"><b>필수</b><span>김포고</span><span>고촌고</span><span>장기고</span><span>특목고</span><span>자사고</span></p><p class="fsc op"><b>선택</b><span>사우고</span><span>제일고</span><span>양곡고</span></p></dd></div>
@@ -114,7 +126,18 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <tr><td>5회</td><td data-t="문법">담화</td><td data-t="독서"><i>주제 통합</i><p>철학 + 과학</p></td><td data-t="고전 운문"><i>가사</i><p>속미인곡</p></td><td data-t="고전 소설">남염부주지</td><td data-t="수필"><p>통곡할 만한 자리</p><i>박지원</i></td></tr>
 <tr><td>6회</td><td data-t="문법">중세 국어</td><td data-t="독서"><i>주제 통합</i><p>철학 + 사회</p></td><td data-t="고전 운문"><i>가사</i><p>누항사</p></td><td data-t="고전 소설">사씨남정기</td><td data-t="수필"><p>상기</p><i>박지원</i></td></tr>
 </tbody></table>
-<p class="fend">최고난도 수업이니, <b>각오가 된 학생</b>은 누구나 수강 바랍니다.</p></article></div></section>
+<p class="fend">최고난도 수업이니, <b>각오가 된 학생</b>은 누구나 수강 바랍니다.</p></div></details></div>
+<div class="fg" id="fg-g1" hidden><h3>고1 무료 강의</h3><p class="fnone">준비 중입니다. 강의가 정해지는 대로 안내해 드리겠습니다.</p></div>
+<div class="fg" id="fg-g2" hidden><h3>고2 무료 강의</h3><p class="fnone">준비 중입니다. 강의가 정해지는 대로 안내해 드리겠습니다.</p></div>
+<div class="fg" id="fg-g3" hidden><h3>고3 무료 강의</h3><p class="fnone">준비 중입니다. 강의가 정해지는 대로 안내해 드리겠습니다.</p></div>
+</div></section>
+<script>
+(()=>{const b=[...document.querySelectorAll('.fgrade button')],g=x=>document.getElementById(x.getAttribute('aria-controls'));
+b.forEach(x=>{const f=g(x).querySelectorAll('.fl');x.querySelector('small').textContent=f.length?'강의 '+f.length+'개':'준비 중';if(f.length==1)f[0].open=true;
+/* 강의마다 맨 아래에 상담 신청 단추가 저절로 달린다 */
+f.forEach(d=>d.querySelector('.fin').insertAdjacentHTML('beforeend','<a class="btn" href="#ask" style="margin-top:28px">상담 신청</a>'));
+x.onclick=()=>{const on=x.getAttribute('aria-expanded')!='true';b.forEach(y=>{const s=on&&y===x;y.setAttribute('aria-expanded',s);g(y).hidden=!s})}})})();
+</script>
 
 <style>
 .who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
