@@ -30,7 +30,7 @@ header b{font-size:19px;white-space:nowrap}header .in>a:first-child{margin-right
 nav{display:flex}.quick:last-child{padding-right:0}
 @media(max-width:600px){header .in{display:block;padding-top:10px}nav{gap:clamp(14px,5vw,24px)}.quick{padding:9px 0;font-size:15px}}
 </style>
-<header><div class="in"><a href="#top"><b>조정현 국어 학원</b></a><nav aria-label="전체 메뉴"><a class="quick" href="#time">시간표</a><a class="quick" href="#prog">진도표</a><a class="quick" href="#free">무료 강의</a><a class="quick" href="#care">관리시스템</a><a class="quick" href="#map">오시는 길</a></nav></div></header>
+<header><div class="in"><a href="#top"><b>조정현 국어 학원</b></a><nav aria-label="전체 메뉴"><a class="quick" href="#time" style="color:var(--red)">시간표</a><a class="quick" href="#prog">진도표</a><a class="quick" href="#free" style="color:var(--red)">무료 강의</a><a class="quick" href="#care">관리시스템</a><a class="quick" href="#map">오시는 길</a></nav></div></header>
 
 <style>
 #top{min-height:min(720px,84vh);display:grid;align-items:end;padding-block:clamp(72px,11vw,150px) clamp(44px,6vw,80px)}
@@ -250,7 +250,7 @@ html:has(#pop[open]){overflow:hidden}
 #pop h2 u{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 96%/100% .07em no-repeat}
 .pwhen{margin-top:12px;padding:8px 0;border-block:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:18px;font-weight:700}
 .pwhen span:last-child{color:var(--red)}
-.ppass{margin-top:14px}.ppass h3{font-size:18px;font-weight:700;color:var(--red)}.ppass ul{list-style:none;margin:6px 0 0;padding:0}.ppass li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16px}.ppass b{font-weight:700}
+.ppass{margin-top:14px}.ppass h3{font-size:18px;font-weight:700;color:var(--red)}.ppass h3 span{font-size:16px;font-weight:500;color:var(--ink)}.ppass ul{list-style:none;margin:6px 0 0;padding:0}.ppass li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16px}.ppass b{font-weight:700}
 .pacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.pacts .btn{min-height:48px;font-size:16px;padding:0 8px;white-space:nowrap}
 .pacts .btn+.btn{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .pend{position:sticky;bottom:0;display:grid;grid-template-columns:3fr 2fr;border-top:1px solid var(--line);background:var(--tile)}
@@ -261,12 +261,12 @@ html:has(#pop[open]){overflow:hidden}
 <div class="pmain"><p class="pwho" tabindex="-1" autofocus style="outline:0">김포고 전문가 <b>김도연 강사</b></p>
 <h2 id="ptitle">2027 김포고 3학년<br><u>수능 내신 집중반</u></h2>
 <p class="pwhen"><span>토요일 아침 9시~12시</span><span>모집</span></p>
-<div class="ppass"><h3>2027 합격</h3><ul><li><span>고촌고3 김X윤</span><b>고려대 역사교육</b></li><li><span>장기고3 박X니엘</span><b>서울대 건축학과</b></li></ul></div>
+<div class="ppass"><h3>2027 합격 <span>(김도연 강사)</span></h3><ul><li><span>고촌고3 김X윤</span><b>고려대 역사교육</b></li><li><span>장기고3 박X니엘</span><b>서울대 건축학과</b></li></ul></div><div class="ppass"><h3>2027 합격 <span>(조정현 원장)</span></h3><ul><li><span>통진고3 김X후</span><b>가톨릭관동대 의예과</b></li></ul></div>
 <div class="pacts"><a class="btn" id="pask" href="#ask">상담 신청</a><a class="btn" href="tel:0319817780">전화 문의</a></div></div>
 <div class="pend"><button type="button" id="ptoday">오늘 하루 보지 않기</button><button type="button" id="pclose">닫기</button></div>
 </dialog>
 <script>{
-const END='',KEY='popup-gimpo3-pass',p=document.getElementById('pop'),n=new Date(),day=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+const END='',KEY='popup-gimpo3-pass3',p=document.getElementById('pop'),n=new Date(),day=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
 let hid='';try{hid=localStorage.getItem(KEY)}catch{}
 document.getElementById('pclose').onclick=document.getElementById('pask').onclick=()=>p.close();
 document.getElementById('ptoday').onclick=()=>{try{localStorage.setItem(KEY,day)}catch{}p.close()};
