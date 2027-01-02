@@ -152,10 +152,13 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 </div></section>
 <script>
 (()=>{const b=[...document.querySelectorAll('.fgrade button')],g=x=>document.getElementById(x.getAttribute('aria-controls'));
-b.forEach(x=>{const f=g(x).querySelectorAll('.fl');x.querySelector('small').textContent=f.length?'강의 '+f.length+'개':'준비 중';if(f.length==1)f[0].open=true;
+b.forEach(x=>{const f=g(x).querySelectorAll('.fl');x.querySelector('small').textContent=f.length?'강의 '+f.length+'개':'준비 중';
 /* 강의마다 맨 아래에 상담 신청 단추가 저절로 달린다 */
 f.forEach(d=>d.querySelector('.fin').insertAdjacentHTML('beforeend','<a class="btn" href="#ask" style="margin-top:28px">상담 신청</a>'));
-x.onclick=()=>{const on=x.getAttribute('aria-expanded')!='true';b.forEach(y=>{const s=on&&y===x;y.setAttribute('aria-expanded',s);g(y).hidden=!s})}})})();
+x.onclick=()=>show(x.getAttribute('aria-expanded')!='true'&&x)});
+/* 학년을 누르거나 이 화면에 다시 들어오면 강의는 늘 닫힌 상태로 시작한다 */
+function show(x){b.forEach(y=>{const s=y===x;y.setAttribute('aria-expanded',s);g(y).hidden=!s;g(y).querySelectorAll('.fl').forEach(d=>d.open=false)})}
+addEventListener('hashchange',()=>{if(location.hash=='#free')show()})})();
 </script>
 
 <style>
